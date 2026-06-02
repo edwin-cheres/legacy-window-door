@@ -24,6 +24,7 @@ interface ChatMessage {
 // Global store for user-submitted reviews (Persistent while server is running)
 // In production, you would connect this to a database like MongoDB or PostgreSQL
 let persistentReviews: any[] = [];
+let persistentLeads: any[] = [];
 
 // Initialize Gemini safely
 let ai: GoogleGenAI | null = null;
@@ -237,6 +238,16 @@ app.post("/api/reviews", (req, res) => {
   const newReview = req.body;
   persistentReviews = [newReview, ...persistentReviews];
   res.status(201).json(newReview);
+});
+
+app.get("/api/leads", (req, res) => {
+  res.json(persistentLeads);
+});
+
+app.post("/api/leads", (req, res) => {
+  const newLead = req.body;
+  persistentLeads = [newLead, ...persistentLeads];
+  res.status(201).json(newLead);
 });
 
 async function startServer() {

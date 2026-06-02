@@ -70,14 +70,19 @@ export default function Dashboard() {
   ];
 
   useEffect(() => {
-    // Read local leads
-    const saved = JSON.parse(localStorage.getItem("legacy_crm_leads") || "[]");
-    if (saved.length === 0) {
-      setLeads(defaultLeads);
-      localStorage.setItem("legacy_crm_leads", JSON.stringify(defaultLeads));
-    } else {
-      setLeads(saved);
-    }
+    const fetchLeads = async () => {
+      try {
+        const res = await fetch("/api/leads");
+        const serverLeads = await res.json();
+        // If server is empty, use defaults for visual beauty, otherwise show real leads
+        setLeads(serverLeads.length > 0 ? serverLeads : defaultLeads);
+      } catch (err) {
+        console.error("Failed to sync with CRM pipeline:", err);
+        const saved = JSON.parse(localStorage.getItem("legacy_crm_leads") || "[]");
+        setLeads(saved.length > 0 ? saved : defaultLeads);
+      }
+    };
+    fetchLeads();
   }, []);
 
   const handleCreateAIReviewText = async (e: React.FormEvent) => {
