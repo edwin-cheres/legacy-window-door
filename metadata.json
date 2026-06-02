@@ -1,0 +1,6 @@
+{
+  "name": "Legacy Window & Door",
+  "description": "Premium luxury window and door installation services website in Belleville, Illinois with integrated AI estimate assistance, smart energy savings calculator, and interactive visualizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

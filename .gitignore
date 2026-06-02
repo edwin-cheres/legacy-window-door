@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+.vite
+
+# Production
+dist
+
+# Secrets/Local Env
+.env
+.env.local
+
+# Logs
+*.log
